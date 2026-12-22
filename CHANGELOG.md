@@ -1,5 +1,17 @@
 # Change log
 
+## 2026-12-21 — Sacred Heritage colour palette
+
+- The website's colours are now the Sacred Heritage palette ([D-008](docs/governance/decisions.md#d-008--sacred-heritage-colour-palette)):
+  - Sacred Crimson for links, labels and buttons, with Deep Crimson on hover.
+  - A Parchment Ivory page, Pearl White boxes, Charcoal Ink text and Warm Sand dividers.
+  - A Deep Forest footer with Soft Gold links.
+  - An Antique Gold rule under the landing hero.
+- Dark mode keeps its lamp-lit paper, with a light rose accent.
+- Every text pair still passes WCAG AA in both themes, and the token test enforces it.
+- Typefaces are unchanged: Literata, and Tiro Devanagari Sanskrit. Lora and Cinzel, which the proposal suggested, can't set IAST.
+- Nothing is deployed yet. The pull request is still to be opened.
+
 ## 2026-10-19 — Hosted environment set up
 
 - Supabase `sagevani` created in `us-east-2` (Ohio), with its media bucket, migrations applied, and schema hardened. Started as a separate staging project; [D-007](docs/governance/decisions.md#d-007--one-environment-production-only) collapsed staging and production into this one project, renamed.
