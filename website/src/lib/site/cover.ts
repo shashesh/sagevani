@@ -1,7 +1,7 @@
 import type { CoverData, PublicImage, Tint } from './types'
 
 /** The tint of an article with no topic (website design 7.1). */
-export const NO_TOPIC_TINT: Tint = { background: '#efe6d2', text: '#2b2621' }
+export const NO_TOPIC_TINT: Tint = { background: '#efe6d2', text: '#262220' }
 
 export interface CoverInput {
   title: string
