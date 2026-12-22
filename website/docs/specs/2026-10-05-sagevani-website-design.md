@@ -23,7 +23,7 @@ All of these were confirmed by the owner in the 2026-10-05 design session.
 | Application | Payload CMS 3 installed in a Next.js app |
 | Database and files | Supabase: Postgres and Storage |
 | Hosting | Netlify |
-| Visual direction | "Manuscript": a centered, book-like layout on warm paper with one vermilion accent |
+| Visual direction | "Manuscript": a centered, book-like layout on warm paper with one accent colour. The accent was vermilion until the Sacred Heritage palette replaced it with crimson on 2026-12-21 (D-008) |
 | Typeface | Literata for all text; an italic Literata wordmark with no dot under it |
 | Themes | Warm paper by default; a lamp-lit dark mode for devices set to dark, plus a toggle |
 | Home page | Standard blog landing page: navigation, featured article, featured picks, latest articles with a sidebar, a topics band, subscribe, footer |
@@ -258,22 +258,27 @@ From top to bottom:
 
 ### 7.1 Color tokens
 
-All pairs used for text are checked against WCAG AA (4.5:1). Measured ratios are in brackets.
+The colours are the **Sacred Heritage** palette ([D-008](../../../docs/governance/decisions.md#d-008--sacred-heritage-colour-palette)), which replaced the original vermilion palette on 2026-12-21. All pairs used for text are checked against WCAG AA (4.5:1), and `tests/unit/tokens.unit.spec.ts` enforces it. Measured ratios are in brackets.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| paper (page) | `#f4efe4` | `#1a1714` |
-| paper-2 (bands) | `#ece5d6` | `#221e1a` |
-| surface (boxes) | `#f8f4ea` | `#201c18` |
-| ink (text) | `#2b2621` (13.1) | `#ebe3d3` (14.0) |
-| ink-soft | `#4a433b` (8.5) | `#c6bdad` |
-| muted | `#675e53` (5.6 on paper, 5.1 on paper-2) | `#a39a8b` (6.4) |
-| rule (lines) | `#d9cfbd` | `#352f28` |
-| accent (vermilion) | `#9a3b26` (6.1) | `#e0896c` (6.8) |
-| on-accent (button text) | `#fbf7ef` (6.5 on accent) | `#1a1714` |
-| footer | ink background, `#d6cdbc` text (9.5) | same |
+| paper (page) | `#f7eedc` Parchment Ivory | `#1a1714` |
+| paper-2 (bands) | `#efe4ce` | `#221e1a` |
+| surface (boxes) | `#fffaf2` Pearl White | `#201c18` |
+| ink (text) | `#262220` Charcoal Ink (13.7) | `#f0e6d2` (14.4) |
+| ink-soft | `#4a433b` (8.5) | `#c6bdad` (9.6) |
+| muted | `#6b6156` (5.3 on paper, 4.8 on paper-2) | `#a39a8b` (6.4) |
+| rule (lines) | `#e4d8c2` Warm Sand | `#352f28` |
+| accent (crimson) | `#752d3b` Sacred Crimson (8.3) | `#e6a4af` rose (8.8) |
+| accent-hover (button hover) | `#56202c` Deep Crimson (12.3 under on-accent) | `#f0bcc5` (10.8) |
+| on-accent (button text) | `#fffaf2` (9.2 on accent) | `#1a1714` (8.8) |
+| gold (decoration only) | `#c5a059` Antique Gold | same |
+| footer | `#323d35` Deep Forest, `#e4d8c2` text (8.0) | same |
+| footer-link | `#e8ca8b` Soft Gold (7.2 on footer) | same |
 
-The dark values for `paper-2`, `surface`, `ink-soft` and dark on-accent are proposals. Check their contrast during implementation.
+- **Gold is never text on paper.** Antique Gold is 2.1:1 on Parchment Ivory, so it is used only for decoration such as the hero's rule.
+- **Muted is darker than the palette's Muted Earth.** Muted Earth (`#756b60`) is 4.1:1 on the paper-2 bands, so muted is `#6b6156`.
+- **Dark mode keeps crimson's hue.** The palette has no dark theme, so dark mode keeps the lamp-lit paper, with a light rose accent in place of crimson.
 
 **Cover tints by topic** (text on tint ≥ 8.2:1):
 
@@ -296,6 +301,8 @@ The dark values for `paper-2`, `surface`, `ink-soft` and dark on-accent are prop
 - **Fonts checked and ruled out** for missing IAST characters:
   - Lora, Newsreader and IBM Plex Sans are missing ṛ ṃ ḥ ṣ ṭ ḍ ṇ.
   - Fraunces is missing ṅ.
+  - Cinzel is missing ṛ ṝ ḷ ḹ ṃ ḥ ṅ ṭ ḍ ṇ ṣ and their capitals (checked 2026-12-21, D-008).
+- **Fonts checked and not adopted:** Cormorant Garamond and Inter contain every IAST letter. The Sacred Heritage proposal suggested them, but the owner kept Literata for all text (D-008).
 - **URLs** stay plain ASCII. Displayed titles keep their diacritics.
 
 ### 7.3 Layout

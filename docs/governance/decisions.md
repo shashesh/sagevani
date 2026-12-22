@@ -71,6 +71,7 @@
   - Domain, database region and sender address.
   - Acceptance of the Supabase paid-plan cost.
 - Update: [D-005](#d-005--drafts-in-the-cms-admin-access-region-and-database-plan) settled the draft location, the database region and the paid plan.
+- Update: [D-008](#d-008--sacred-heritage-colour-palette) replaced the vermilion colours with the Sacred Heritage palette. The Manuscript layout and Literata stay.
 
 ## D-005 — Drafts in the CMS, admin access, region and database plan
 
@@ -138,6 +139,36 @@
   - D-005's "Supabase Pro when the site is launch-ready. Production stays on the free plan until then. Staging stays on the free plan," and its "Separate organizations" consequence.
 - Pending:
   - Whether a second project is reintroduced later if live-data risk from preview builds becomes a problem.
+
+## D-008 — Sacred Heritage colour palette
+
+- Date: 2026-12-21
+- Status: Confirmed by owner
+- Question: Should the website adopt the "Sacred Heritage" brand palette and typefaces the owner brought in: Sacred Crimson, Antique Gold, Parchment Ivory, Deep Forest and Charcoal Ink, set in Cinzel, Cormorant Garamond, Lora, Inter and Noto Serif Devanagari?
+- Decision:
+  - **Colours: adopted, mapped onto the site's tokens** ([website design 7.1](../../website/docs/specs/2026-10-05-sagevani-website-design.md#71-color-tokens)):
+    - Sacred Crimson is the accent for links, labels and buttons, with Deep Crimson on hover.
+    - The page is Parchment Ivory, boxes are Pearl White and text is Charcoal Ink.
+    - Dividers are Warm Sand.
+    - The footer is Deep Forest, with Soft Gold links.
+  - **Two adjustments for contrast:**
+    - Antique Gold is decoration only. It is 2.1:1 on Parchment Ivory.
+    - Muted text darkens from Muted Earth `#756b60` to `#6b6156`. Muted Earth is 4.1:1 on the paper-2 bands.
+  - **Dark mode keeps the lamp-lit paper,** with a light rose accent (`#e6a4af`) in place of crimson. The palette has no dark theme.
+  - **Typefaces: unchanged.** Literata stays for all text and the wordmark, and Tiro Devanagari Sanskrit for Devanagari.
+- Reason:
+  - The owner chose the palette's warmth and its crimson identity. Every text pair still passes WCAG AA (4.5:1) in both themes.
+  - Lora (proposed for body text) and Cinzel (proposed for the logo) are each missing 22 of the 32 IAST letters, so they can't set SageVani's Sanskrit.
+  - Keeping Literata alone keeps the site to two font families.
+- Owner approval: Owner's choices in the website session, 2026-12-21: "Adopt, rose dark mode" and "Keep Literata only".
+- Documents affected: [website design spec](../../website/docs/specs/2026-10-05-sagevani-website-design.md) sections 2, 7.1 and 7.2, and `website/src/styles/tokens.css` and `tokens.ts`.
+- Supersedes: D-004's single vermilion accent (`#9a3b26`, dark `#e0896c`) and the colours in website design 7.1. D-004's Manuscript layout and typeface stand.
+- Not adopted from the proposal:
+  - Its preview's imagery, which was third-party paintings and photographs. Website design 7.3 also avoids decorative religious imagery.
+  - Its "Shop" navigation item.
+  - Its taglines ("For the seeker within", "Ancient wisdom for the wandering soul", "Where devotion meets inquiry").
+- Pending:
+  - Whether the topic cover tints, which are stored per topic in the database, should be retuned to the new palette.
 
 ## New decision template
 

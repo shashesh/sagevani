@@ -1,7 +1,7 @@
 import styles from './Hero.module.css'
 
 /**
- * The landing page's opening: the tagline set as the page's one real heading, a short accent
+ * The landing page's opening: the tagline set as the page's one real heading, a short gold
  * rule, and the Charter's North Star line (handbook 01) as a fixed subtitle. Text only, no
  * imagery: the site's identity should read like the first line of a quiet magazine, not a banner.
  */

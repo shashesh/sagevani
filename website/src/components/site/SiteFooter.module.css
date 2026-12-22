@@ -35,10 +35,10 @@
 }
 
 .links a {
-  color: var(--footer-text);
+  color: var(--footer-link);
 }
 
-/* The accent outline is too faint on the footer's ink. */
+/* The crimson accent outline is too faint on the footer's forest green. */
 .footer :focus-visible {
-  outline-color: var(--footer-text);
+  outline-color: var(--footer-link);
 }
